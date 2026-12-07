@@ -1,6 +1,6 @@
 # Where to spend a caliper check on a printed bead
 
-The camera alone came closer to the caliper readings than any of the four single-check corrections. The comparison uses the same 15 downstream stations on five paths from one printed specimen.
+Using camera and caliper readings that Badarinath and Prabhu published for one printed specimen, I compared four ways of correcting the camera. The camera alone came closer to the caliper readings than any of the four single-check corrections. The comparison uses the same 15 downstream stations on five paths from one printed specimen.
 
 | Correction applied to the camera | Mean absolute discrepancy (mm) |
 | --- | ---: |
@@ -15,7 +15,7 @@ Badarinath and Prabhu plotted the camera trace and mechanical measurements for e
 
 The current reproduction starts in [study/](study/README.md). With NumPy installed, run `python study/scripts/verify.py` from the repository root to check the 54 extraction settings and the held-out stations. The root-level simulator models a separate inspection experiment.
 
-Measurement report by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
+Measurement report by Vedant Thaker. [Edition history](study/PREPARATION.md) · [Technical-report catalog](https://github.com/VEDANT1602/research-library/blob/main/CATALOG.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
