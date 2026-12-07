@@ -66,3 +66,19 @@ for group in groups.values():
     assert max(errors['camera'], errors['fixed']) < min(
         errors[p] for p in policies if p.startswith('check_'))
 print('Common downstream stations: 54 extraction settings × 6 policies × 5 paths × 3 positions.')
+
+# Check the central digitization before exploring alternative ways to read the figure.
+with (ROOT / 'outputs' / 'interior_checks.csv').open(newline='') as stream:
+    reference = defaultdict(dict)
+    for row in csv.DictReader(stream):
+        speed = int(row['held_out_speed'])
+        paths = reference[row['policy']]
+        assert speed not in paths
+        paths[speed] = mean(float(row[f'abs_error_{pos}_mm']) for pos in (120, 160, 200))
+expected = {'camera': 0.0111, 'fixed': 0.0096, 'check_0': 0.0395,
+            'check_20': 0.0167, 'check_60': 0.0231, 'check_100': 0.0147}
+assert set(reference) == set(expected)
+for policy, rounded_mm in expected.items():
+    assert set(reference[policy]) == {10, 20, 30, 40, 50}
+    assert round(mean(reference[policy].values()), 4) == rounded_mm
+print('Six mean discrepancies verified on the same 15 downstream stations per policy.')
